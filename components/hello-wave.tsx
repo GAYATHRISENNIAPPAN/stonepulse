@@ -1,19 +1,24 @@
-import Animated from 'react-native-reanimated';
+import { Stack, usePathname } from 'expo-router';
+import { View } from 'react-native';
+import Footer from '../../components/Footer';
 
-export function HelloWave() {
+export default function Layout() {
+  const pathname = usePathname();
+
+  const hideFooter =
+    pathname.includes('getstarted') || pathname.includes('login');
+
   return (
-    <Animated.Text
-      style={{
-        fontSize: 28,
-        lineHeight: 32,
-        marginTop: -6,
-        animationName: {
-          '50%': { transform: [{ rotate: '25deg' }] },
-        },
-        animationIterationCount: 4,
-        animationDuration: '300ms',
-      }}>
-      👋
-    </Animated.Text>
+    <View style={{ flex: 1 }}>
+      
+      {/* Screens */}
+      <View style={{ flex: 1 }}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </View>
+
+      {/* Footer */}
+      {!hideFooter && <Footer />}
+      
+    </View>
   );
 }
